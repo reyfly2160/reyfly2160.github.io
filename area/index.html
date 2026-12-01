@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Grand Theft Auto 5 On Your Website</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        /* Custom scrollbar for control panels */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 3px;
+        }
+        .gta-gradient-text {
+            background: linear-gradient(135deg, #facc15 0%, #eab308 50%, #ca8a04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-effect {
+            box-shadow: 0 0 25px rgba(234, 179, 8, 0.25);
+        }
+        /* Fallback Pseudo Fullscreen styling when browser policy blocks native requestFullscreen */
+        .pseudo-fullscreen {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 999999 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden antialiased">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="w-full border-b border-gray-800 bg-gray-900/80 backdrop-blur-md fixed top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-lg bg-yellow-500 flex items-center justify-center font-black text-gray-950 text-xl shadow-lg shadow-yellow-500/20">
+                    V
+                </div>
+                <span class="font-extrabold text-lg tracking-wide uppercase">GTA V Web Engine</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleSettingsModal()" class="px-3 py-1.5 text-xs font-semibold bg-gray-800 hover:bg-gray-700 text-gray-200 rounded-md border border-gray-700 transition flex items-center space-x-2">
+                    <svg class="w-4 h-4 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span>Graphics & Settings</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN LANDING VIEW -->
+    <main id="landing-view" class="pt-24 pb-16 px-4 flex-grow flex flex-col items-center justify-center relative">
+        <!-- Background Ambient Glow -->
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-yellow-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-4xl w-full text-center space-y-8 relative z-10">
+            <!-- Hero Title -->
+            <div class="space-y-4">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 uppercase tracking-widest">
+                    WebGPU Accelerated Port
+                </span>
+                <h1 class="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white">
+                    Play Grand Theft Auto 5 <br/>
+                    <span class="gta-gradient-text">On Your Website</span>
+                </h1>
+                <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">
+                    Launch GTA V directly in your WebGPU-compatible browser. Custom graphics presets and performance optimizations pre-configured for maximum frame rates.
+                </p>
+            </div>
+
+            <!-- Launch Button Section -->
+            <div class="flex flex-col items-center justify-center space-y-4">
+                <button id="start-game-btn" onclick="launchGame()" class="group relative px-10 py-5 bg-yellow-500 hover:bg-yellow-400 text-gray-950 font-black text-2xl uppercase tracking-wider rounded-xl transition duration-200 transform hover:scale-105 active:scale-95 glow-effect flex items-center space-x-3">
+                    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Play</span>
+                </button>
+                <div class="text-xs text-gray-500 flex items-center space-x-4">
+                    <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-green-500 mr-1.5"></span> Engine Status: Ready</span>
+                    <span>•</span>
+                    <span id="current-preset-label">Preset: Optimized Low</span>
+                </div>
+            </div>
+
+            <!-- Graphics Quick Selector Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-8 text-left">
+                <!-- Preset 1: Low / High FPS -->
+                <div onclick="selectPreset('low')" id="card-low" class="p-5 bg-gray-900/60 rounded-xl border-2 border-yellow-500/80 hover:border-yellow-500 cursor-pointer transition">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-white text-base">Optimized Low</h3>
+                        <span class="text-xs text-green-400 font-semibold">Best Performance</span>
+                    </div>
+                    <p class="text-xs text-gray-400">Forces 480p resolution scaling, low-res textures, disables FXAA and shadow cascades for maximum FPS.</p>
+                </div>
+
+                <!-- Preset 2: Medium / Balanced -->
+                <div onclick="selectPreset('medium')" id="card-medium" class="p-5 bg-gray-900/60 rounded-xl border border-gray-800 hover:border-gray-700 cursor-pointer transition">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-white text-base">Balanced</h3>
+                        <span class="text-xs text-yellow-400 font-semibold">Standard</span>
+                    </div>
+                    <p class="text-xs text-gray-400">Standard 720p resolution with standard textures, FXAA enabled, and dynamic shadow maps.</p>
+                </div>
+
+                <!-- Preset 3: Ultra / High Quality -->
+                <div onclick="selectPreset('high')" id="card-high" class="p-5 bg-gray-900/60 rounded-xl border border-gray-800 hover:border-gray-700 cursor-pointer transition">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-white text-base">Ultra Visuals</h3>
+                        <span class="text-xs text-blue-400 font-semibold">High Hardware</span>
+                    </div>
+                    <p class="text-xs text-gray-400">Native viewport resolution, high-density particle passes, max textures, and ultra reflections.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- LAUNCH PANEL (shown after pressing Play) -->
+    <div id="game-view" class="fixed inset-0 bg-black/95 z-50 hidden flex flex-col">
+        <div class="w-full bg-gray-950/90 text-gray-300 text-xs px-4 py-2 flex justify-between items-center border-b border-gray-800">
+            <div class="flex items-center space-x-4">
+                <span class="font-bold text-yellow-500">GTA V WEB RUNNER</span>
+                <span id="game-status" class="text-gray-400">Launching...</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleSettingsModal()" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded text-gray-200">Adjust Settings</button>
+                <button onclick="closeLaunchPanel()" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded text-gray-200">Close</button>
+            </div>
+        </div>
+
+        <div class="flex-grow flex items-center justify-center p-4 overflow-y-auto">
+            <div class="max-w-xl w-full p-6 sm:p-8 bg-gray-900/95 border border-gray-800 rounded-2xl text-center space-y-5 shadow-2xl">
+                <div id="launch-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-500/10 text-green-400 border border-green-500/20">
+                    Game opened in a new tab
+                </div>
+                <h2 class="text-2xl font-extrabold text-white">Booting playgta5.com</h2>
+                <p id="launch-note" class="text-sm text-gray-400 leading-relaxed">
+                    The game needs its own top-level tab (it requires cross-origin isolation, so it cannot run inside a frame).
+                    Your graphics settings are passed to it in the URL. Switch to the new tab and click the game to capture the mouse.
+                </p>
+                <div id="launch-summary" class="text-xs text-gray-300 bg-gray-950 border border-gray-800 rounded-lg p-3 text-left grid grid-cols-2 gap-x-4 gap-y-1"></div>
+                <div id="launched-url-preview" class="text-xs font-mono text-yellow-400 bg-gray-950 border border-gray-800 rounded-lg p-3 break-all text-left"></div>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button onclick="openGameTab()" class="px-4 py-2.5 bg-yellow-500 hover:bg-yellow-400 text-gray-950 text-xs font-bold uppercase tracking-wider rounded-lg transition">Open Game Tab Again</button>
+                    <button onclick="openInThisTab()" class="px-4 py-2.5 bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg border border-gray-700 transition">Open In This Tab</button>
+                    <button onclick="copyGameUrl()" id="copy-btn" class="px-4 py-2.5 bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg border border-gray-700 transition">Copy URL</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRAPHICS & ENGINE SETTINGS MODAL -->
+    <div id="settings-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-gray-800 w-full max-w-lg rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="px-6 py-4 border-b border-gray-800 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                    <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    <span>Graphics & Performance Config</span>
+                </h3>
+                <button onclick="toggleSettingsModal()" class="text-gray-400 hover:text-white">&times;</button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-6 text-sm">
+                <!-- Startup Mode Select -->
+                <div>
+                    <label class="block text-gray-300 font-semibold mb-2">Startup Game Mode</label>
+                    <select id="setting-mode" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-yellow-500">
+                        <option value="1">Story Mode (Normal Game Start)</option>
+                        <option value="2" selected>Sandbox Mode (Los Santos Free-Roam)</option>
+                        <option value="3">Sandbox Mode (Debug Map)</option>
+                    </select>
+                </div>
+
+                <!-- Custom Resolution Override -->
+                <div>
+                    <label class="block text-gray-300 font-semibold mb-2">Resolution Scaling</label>
+                    <select id="setting-resolution" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-yellow-500">
+                        <option value="480p">854x480 (Maximum Performance / 480p)</option>
+                        <option value="720p" selected>1280x720 (Balanced / 720p)</option>
+                        <option value="1080p">1920x1080 (Full HD / 1080p)</option>
+                        <option value="native">Native Viewport Resolution</option>
+                    </select>
+                </div>
+
+                <!-- Texture Quality -->
+                <div>
+                    <label class="block text-gray-300 font-semibold mb-2">Texture Quality</label>
+                    <select id="setting-textures" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-yellow-500">
+                        <option value="0" selected>Low (Optimized VRAM)</option>
+                        <option value="1">Medium / Standard</option>
+                        <option value="2">High / Ultra Textures</option>
+                    </select>
+                </div>
+
+                <!-- Low Memory / Potato Mode Toggle -->
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="font-semibold text-white">Low Memory Optimization</div>
+                        <div class="text-xs text-gray-400">Restricts VRAM heap size to 512MB and disables SSAO passes.</div>
+                    </div>
+                    <input type="checkbox" id="setting-lowmem" checked class="w-5 h-5 accent-yellow-500 rounded bg-gray-800 border-gray-700">
+                </div>
+
+                <!-- Shadow Quality -->
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="font-semibold text-white">Shadow Cascade Passes</div>
+                        <div class="text-xs text-gray-400">Enable static & dynamic directional shadows. Disabling gains up to 30% FPS.</div>
+                    </div>
+                    <input type="checkbox" id="setting-shadows" class="w-5 h-5 accent-yellow-500 rounded bg-gray-800 border-gray-700">
+                </div>
+
+                <!-- Anti-Aliasing (FXAA) -->
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="font-semibold text-white">FXAA Anti-Aliasing</div>
+                        <div class="text-xs text-gray-400">Smooth jagged edges at a small performance cost.</div>
+                    </div>
+                    <input type="checkbox" id="setting-fxaa" class="w-5 h-5 accent-yellow-500 rounded bg-gray-800 border-gray-700">
+                </div>
+            </div>
+
+            <div class="px-6 py-4 border-t border-gray-800 bg-gray-950 flex justify-end space-x-3">
+                <button onclick="toggleSettingsModal()" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg font-semibold">Cancel</button>
+                <button onclick="applySettings()" class="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-gray-950 rounded-lg font-bold">Apply Config</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="w-full border-t border-gray-800 bg-gray-950/50 py-6 text-center text-xs text-gray-500">
+        <p>GTA V Web Port Runner • Powered by WebGPU and WebAssembly runtime</p>
+    </footer>
+
+    <script>
+        const targetUrl = "https://playgta5.com/";
+        const STORAGE_KEY = 'gtaWebLauncherConfig.v2';
+
+        // Preset definitions (applied by selectPreset)
+        const PRESETS = {
+            low:    { resolution: '480p',   textureQuality: '0', lowMemory: true,  shadows: false, fxaa: false, label: 'Optimized Low' },
+            medium: { resolution: '720p',   textureQuality: '1', lowMemory: false, shadows: true,  fxaa: true,  label: 'Balanced' },
+            high:   { resolution: 'native', textureQuality: '2', lowMemory: false, shadows: true,  fxaa: true,  label: 'Ultra Visuals' }
+        };
+
+        const DEFAULT_CONFIG = Object.assign({ startMode: '2', preset: 'low' }, PRESETS.low);
+        let config = loadConfig();
+        let currentUrl = '';
+
+        function loadConfig() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                if (saved && typeof saved === 'object') return Object.assign({}, DEFAULT_CONFIG, saved);
+            } catch (e) { /* storage unavailable */ }
+            return Object.assign({}, DEFAULT_CONFIG);
+        }
+
+        function saveConfig() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch (e) { /* ignore */ }
+        }
+
+        /*
+         * Builds the real playgta5.com URL. Parameters below are the ones the site's page actually reads:
+         *   mode=story|sandbox, map=env_test   start mode (sandbox on the GTA V map is the default)
+         *   low=0|1                            low-memory profile (forces it on/off instead of auto-detecting)
+         *   res=WxH | scale=1                  fixed back-buffer size, or native window resolution
+         *   rscmb=512                          streaming memory budget (low profile)
+         *   shadows=1                          keep lowest shadow level in the low profile
+         *   args=-flag=value,...               raw engine flags (texture quality, FXAA, shadows)
+         */
+        function buildGameUrl(cfg) {
+            const p = new URLSearchParams();
+
+            if (cfg.startMode === '1') {
+                p.set('mode', 'story');
+            } else {
+                p.set('mode', 'sandbox');
+                if (cfg.startMode === '3') p.set('map', 'env_test');
+            }
+
+            p.set('low', cfg.lowMemory ? '1' : '0');
+
+            const resMap = { '480p': '854x480', '720p': '1280x720', '1080p': '1920x1080' };
+            if (resMap[cfg.resolution]) p.set('res', resMap[cfg.resolution]);
+            else p.set('scale', '1');
+
+            if (cfg.lowMemory) p.set('rscmb', '512');
+
+            const args = ['-textureQuality=' + cfg.textureQuality];
+            if (cfg.lowMemory) {
+                if (cfg.shadows) p.set('shadows', '1');
+            } else if (!cfg.shadows) {
+                args.push('-shadowQuality=-1');
+            }
+            args.push('-fxaa=' + (cfg.fxaa ? '1' : '0'));
+            p.set('args', args.join(','));
+
+            return targetUrl + '?' + p.toString();
+        }
+
+        const RES_LABEL = { '480p': '854x480', '720p': '1280x720', '1080p': '1920x1080', 'native': 'Native' };
+        const TEX_LABEL = { '0': 'Low', '1': 'Medium', '2': 'High' };
+        const MODE_LABEL = { '1': 'Story Mode', '2': 'Sandbox (GTA V map)', '3': 'Sandbox (debug map)' };
+
+        function renderSummary() {
+            const rows = [
+                ['Mode', MODE_LABEL[config.startMode]],
+                ['Resolution', RES_LABEL[config.resolution] + (config.lowMemory && (config.resolution === 'native' || config.resolution === '1080p') ? ' (capped to 1280x720 by low-memory profile)' : '')],
+                ['Textures', TEX_LABEL[config.textureQuality]],
+                ['Low memory', config.lowMemory ? 'On' : 'Off'],
+                ['Shadows', config.shadows ? 'On' : 'Off'],
+                ['FXAA', config.fxaa ? 'On' : 'Off']
+            ];
+            document.getElementById('launch-summary').innerHTML = rows
+                .map(r => `<span class="text-gray-500">${r[0]}</span><span class="text-white">${r[1]}</span>`).join('');
+        }
+
+        function highlightPresetCard() {
+            ['low', 'medium', 'high'].forEach(k => {
+                const c = document.getElementById('card-' + k);
+                c.classList.remove('border-2', 'border-yellow-500', 'border-yellow-500/80', 'border-gray-800');
+                if (k === config.preset) c.classList.add('border-2', 'border-yellow-500');
+                else c.classList.add('border', 'border-gray-800');
+            });
+            const label = document.getElementById('current-preset-label');
+            label.innerText = 'Preset: ' + (PRESETS[config.preset] ? PRESETS[config.preset].label : 'Custom');
+        }
+
+        function selectPreset(preset) {
+            Object.assign(config, PRESETS[preset], { preset });
+            saveConfig();
+            syncInputsWithConfig();
+            highlightPresetCard();
+        }
+
+        function syncInputsWithConfig() {
+            document.getElementById('setting-mode').value = config.startMode;
+            document.getElementById('setting-resolution').value = config.resolution;
+            document.getElementById('setting-textures').value = config.textureQuality;
+            document.getElementById('setting-lowmem').checked = config.lowMemory;
+            document.getElementById('setting-shadows').checked = config.shadows;
+            document.getElementById('setting-fxaa').checked = config.fxaa;
+        }
+
+        function toggleSettingsModal() {
+            document.getElementById('settings-modal').classList.toggle('hidden');
+        }
+
+        function applySettings() {
+            config.startMode = document.getElementById('setting-mode').value;
+            config.resolution = document.getElementById('setting-resolution').value;
+            config.textureQuality = document.getElementById('setting-textures').value;
+            config.lowMemory = document.getElementById('setting-lowmem').checked;
+            config.shadows = document.getElementById('setting-shadows').checked;
+            config.fxaa = document.getElementById('setting-fxaa').checked;
+
+            // Does the manual combination still equal a preset?
+            config.preset = Object.keys(PRESETS).find(k => {
+                const p = PRESETS[k];
+                return p.resolution === config.resolution && p.textureQuality === config.textureQuality &&
+                       p.lowMemory === config.lowMemory && p.shadows === config.shadows && p.fxaa === config.fxaa;
+            }) || 'custom';
+
+            saveConfig();
+            highlightPresetCard();
+            toggleSettingsModal();
+
+            // Settings travel in the URL, so if the panel is open refresh it and show the new link.
+            if (!document.getElementById('game-view').classList.contains('hidden')) {
+                currentUrl = buildGameUrl(config);
+                refreshPanel();
+                setLaunchState('info', 'Settings updated. Press "Open Game Tab Again" to relaunch with them.');
+            }
+        }
+
+        function refreshPanel() {
+            document.getElementById('launched-url-preview').innerText = currentUrl;
+            renderSummary();
+        }
+
+        function setLaunchState(kind, message) {
+            const badge = document.getElementById('launch-badge');
+            const styles = {
+                ok:   'bg-green-500/10 text-green-400 border-green-500/20',
+                warn: 'bg-red-500/10 text-red-400 border-red-500/20',
+                info: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20'
+            };
+            badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ' + styles[kind];
+            badge.innerText = message;
+            document.getElementById('game-status').innerText = message;
+        }
+
+        function openGameTab() {
+            currentUrl = buildGameUrl(config);
+            refreshPanel();
+            // Must run inside the click handler so the browser does not treat it as an unwanted popup.
+            const w = window.open(currentUrl, '_blank');
+            if (w) {
+                setLaunchState('ok', 'Game opened in a new tab');
+            } else {
+                setLaunchState('warn', 'Popup blocked: allow popups for this page, or use "Open In This Tab"');
+            }
+            return w;
+        }
+
+        function launchGame() {
+            document.getElementById('game-view').classList.remove('hidden');
+            openGameTab();
+        }
+
+        function openInThisTab() {
+            window.location.assign(buildGameUrl(config));
+        }
+
+        function closeLaunchPanel() {
+            document.getElementById('game-view').classList.add('hidden');
+        }
+
+        async function copyGameUrl() {
+            const btn = document.getElementById('copy-btn');
+            try {
+                await navigator.clipboard.writeText(currentUrl);
+                btn.innerText = 'Copied!';
+            } catch (e) {
+                btn.innerText = 'Copy failed';
+            }
+            setTimeout(() => { btn.innerText = 'Copy URL'; }, 1500);
+        }
+
+        window.onload = function () {
+            syncInputsWithConfig();
+            highlightPresetCard();
+        };
+    </script>
+</body>
+</html>
