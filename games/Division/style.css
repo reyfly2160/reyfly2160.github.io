@@ -1,0 +1,13 @@
+#canvas
+{
+    background-color:#30c0df;
+    border: 2px solid SteelBlue;
+    display: block;
+    margin: auto;
+    padding: auto;
+    box-shadow: 0 0 10px SteelBlue,
+              0 0 20px SteelBlue,
+              0 0 40px SteelBlue,
+              0 0 80px SteelBlue;
+    
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guess the Number Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 40px;
+      color: white;
+      background: #0b0f1a;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+    }
+    .button {
+  border: none;
+  color: #0b0f1a;
+  padding: 16px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  transition-duration: 0.3s;
+  cursor: pointer;
+  min-width: 140px;
+  border-radius: 16px;
+}
+
+.button2 {
+  background-color: #0b0f1a;
+  color: white;
+  border: 2px solid SteelBlue;
+}
+
+.button2:hover {
+  background-color: SteelBlue;
+  color: white;
+  box-shadow: 0 0 10px SteelBlue,
+              0 0 20px SteelBlue,
+              0 0 40px SteelBlue,
+              0 0 80px SteelBlue;
+}
+  </style>
+</head>
+<body>
+<h1>Guess the Number Game</h1>
+<p id="info">Choose a level</p>
+<div id="levels">
+    <button class="button button2" onclick="startGame(10)">Level 1 (1–10)</button>
+    <button class="button button2" onclick="startGame(20)">Level 2 (1–20)</button>
+    <button class="button button2" onclick="startGame(30)">Level 3 (1–30)</button>
+    <button class="button button2" onclick="startGame(40)">Level 4 (1–40)</button>
+    <button class="button button2" onclick="startGame(50)">Level 5 (1–50)</button>
+    <button class="button button2" onclick="startGame(100)">Level 6 (1–100)</button>
+    <button class="button button2" onclick="startGame(200)">Level 7 (1–200)</button>
+    <button class="button button2" onclick="startGame(300)">Level 8 (1–300)</button>
+    <button class="button button2" onclick="startGame(500)">Level 9 (1–500)</button>
+    <button class="button button2" onclick="startGame(1000)">Level 10 (1–1000)</button>
+    <button class="button button2" onclick="startGame(1000000000000)">zach (1–1000000000000)</button>
+</div>
+<div id="game" style="display: none;">
+<p id="guesses"></p>
+<input class="button button2" id="guessInput" type="number" placeholder="Enter guess" /> <button class="button button2" onclick="makeGuess()">Guess</button>
+<p id="output"></p>
+<button class="button button2" onclick="restart()">Restart</button></div>
+<p>
+<script>
+let randomNumber = 0;
+let guessesLeft = 5;
+let maxNumber = 10;
+let gameOver = false;
+
+function startGame(range) {
+  maxNumber = range;
+  randomNumber = Math.floor(Math.random() * range) + 1;
+  guessesLeft = 5;
+  gameOver = false;
+
+  document.getElementById("levels").style.display = "none";
+  document.getElementById("game").style.display = "block";
+
+  document.getElementById("info").innerText =
+    "Guess a number between 1 and " + range;
+
+  updateGuesses();
+}
+
+function updateGuesses() {
+  document.getElementById("guesses").innerText =
+    "Guesses left: " + guessesLeft;
+}
+
+function makeGuess() {
+  if (gameOver) return;
+
+  let input = document.getElementById("guessInput");
+  let guess = parseInt(input.value);
+
+  if (isNaN(guess) || guess < 1 || guess > maxNumber) {
+    document.getElementById("output").innerText =
+      "Enter a valid number between 1 and " + maxNumber;
+    input.value = "";
+    return;
+  }
+
+  if (guess === randomNumber) {
+    document.getElementById("output").innerText =
+      "Well done, you win!";
+    endGame();
+    return;
+  }
+
+  guessesLeft--;
+  updateGuesses();
+
+  if (guessesLeft > 0) {
+    if (guess > randomNumber) {
+      document.getElementById("output").innerText = "Lower";
+    } else {
+      document.getElementById("output").innerText = "Higher";
+    }
+  } else {
+    document.getElementById("output").innerText =
+      "You ran out of guesses. The number was " + randomNumber;
+    endGame();
+  }
+
+  input.value = "";
+}
+
+function endGame() {
+  gameOver = true;
+  document.getElementById("info").innerText =
+    "Game over — press restart";
+}
+
+function restart() {
+  location.reload();
+}
+
+// ESC key to exit (like your Python version)
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    window.close(); // may not work in all browsers (security restriction)
+  }
+});
+</script>
+</p>
+</body>
+</html>
