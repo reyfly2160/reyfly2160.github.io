@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-
-  <title>Reyfly</title>
-  <meta name="description" content="Hi, i'm Reyfly and this is my portfolio!">
+  <title>G4MES - Reyfly</title>
+  <meta name="description" content="unblocked g4me hosting">
+  <link rel="icon" type="image/x-icon" href="/og-image.png">
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,33 +13,17 @@
   <meta name="theme-color" content="#0b0f1a">
 
   <meta name="google-site-verification" content="KyTgNLG6O7lBdyHBIlZ5c1XuRskwDf62zv9-Xglp_SM" />
-  
-  <link rel="canonical" href="https://reyfly.xyz/">
 
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Reyfly">
-  <meta property="og:url" content="https://reyfly.xyz/">
-  <meta property="og:title" content="Reyfly">
-  <meta property="og:description" content="Discover Reyfly's indie games, software projects, and programming portfolio.">
-  <meta property="og:image" content="https://reyfly.xyz/og-image.png">
+  <link rel="canonical" href="https://games.reyfly.xyz/">
+<style>
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title"  content="Reyfly | Indie Game Developer & Programmer">
-  <meta name="twitter:description"  content="Discover indie games and programming projects by Reyfly.">
-  <meta name="twitter:image" content="https://reyfly.xyz/og-image.png">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
-
-  <style>
-    .container {
+.container {
       display: flex;
       flex-wrap: wrap; /* Changed from nowrap to prevent small mobile screens from breaking layout */
       justify-content: center;
-      gap: 16px; 
-      padding: 40px; 
-      margin: 0 auto; 
+      gap: 16px;
+      padding: 40px;
+      margin: 10%;
       padding: 24px 16px
     }
 
@@ -81,17 +65,18 @@
     }
 
     .button {
-      border: none;
-      color: #0b0f1a;
-      padding: 16px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+        width: 250px; /* Keeps all game cards the exact same width */
+      padding: 15px;
       text-align: center;
       text-decoration: none;
-      display: inline-block;
       font-size: 16px;
-      margin: 4px 2px;
-      transition-duration: 0.3s;
+      margin: 4px;
+      transition: 0.3s;
       cursor: pointer;
-      min-width: 140px;
       border-radius: 16px;
       background-color: #0b0f1a;
       color: steelblue;
@@ -100,7 +85,7 @@
     }
 
     .button:hover {
-      transform: translateY(-3px);
+      transform: translateY(-10px);
       background-color: steelblue;
       color: white;
       box-shadow: 0 0 10px steelblue,
@@ -128,54 +113,45 @@
     display: flex;
     flex-wrap: wrap; /* Changed from nowrap to prevent small mobile screens from breaking layout */
     justify-content: center;
-    gap: 16px; 
-    padding: 40px; 
-    margin: 0 auto; 
+    gap: 16px;
+    padding: 40px;
+    margin: 0 auto;
     padding: 24px 16px
   }
 
-  </style>
+  .cover {
+    display: block; /* Removes the tiny gap underneath images */
+    width: 100%;
+    height: 160px;
+    object-fit: cover; /* Crops the image to fill the box without stretching */
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+</style>
+    
+
+
 </head>
 <body>
 
-  <h1>Reyfly.</h1>
+<h1>Games</h1>
     
-  <h2><img class="emoji "src="https://reyfly.xyz/wave.svg" alt="wave emoji">Hi, i'm Reyfly and this is my portfolio!</h2>
+<div class="container">
+    
+    <a class="button " href="Addition"><img class="cover" src="images/guesthenumber.webp" alt="polytrack image">guess the number</a>
+    <a class="button " href="Subtraction"><img class="cover" src="images/polytrack.webp" alt="polytrack image">polytrack</a>
+    <a class="button " href="multiplication"><img class="cover" src="images/slope.webp" alt="slope image">Slope</a>
+    <a class="button " href="Division"><img class="cover" src="images/flappybird.webp" alt="polytrack image">flappy bird</a>
+    <a class="button " href="Powers"><img class="cover" src="images/driftboss.webp" alt="polytrack image">drift boss</a>
+    <a class="button " href="Algebra"><img class="cover" src="images/blockblast.webp" alt="polytrack image">block blast</a>
+    <a class="button " href="Angles"><img class="cover" src="images/pacman.webp" alt="polytrack image">pac man</a>
+    <a class="button " href="Factors"><img class="cover" src="images/snake.webp" alt="polytrack image">snake</a>
+    <a class="button " href="Simplify"><img class="cover" src="images/subwaysurfers.webp" alt="polytrack image">Subway Surfers</a>
+    <a class="button " href="decimal"><img class="cover" src="images/crossyroad.webp" alt="polytrack image">crossyroad</a>
+    <a class="button " href="Fractions"><img class="cover" src="images/stickmanhook.webp" alt="polytrack image">Stickman Hook</a>
 
-  <div class="container">
-    <a class="button" href="Projects/">Projects</a>
-    <a class="button" href="Games/">Games</a>
-    <a class="button" href="#contact">Contact</a>
-    <a class="button" href="#About">About</a>
-  </div>
-
-  <section id="About">
-    <h2>About Me</h2>
-    <div class="container">
-      <p>I'm Reyfly, an independent game developer and programmer. This website showcases my active projects, personal interests, and things I'm currently creating.</p>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2>Contact Me</h2>
-    <div class="ContactCard">
-      <form action="https://formspree.io/f/mqppdgka"  method="POST">
-
-        <input type="text" id="fname" name="firstname" placeholder="Your name.." required>
-
-        <input type="text" id="email" name="email" placeholder="Your email" required>
-
-        <textarea id="message" name="message" placeholder="Write something.." required></textarea>
-  
-        <button class="button" type="submit" value="Submit">Submit</button>
-        
-      </form>
-    </div>
-    <div class="container">
-      <a class="button" href="https://reyfly2160.itch.io/" target="_blank" rel="noopener">itch.io Profile</a>
-      <a class="button" href="https://github.com/reyfly2160" target="_blank" rel="noopener">Github Profile</a>
-    </div>
-  </section>
-
+</div>
+    
 </body>
 </html>
